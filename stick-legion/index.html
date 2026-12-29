@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111b27">
+  <title>Stick Legion — Lane Strategy</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">⚔</span><div><h1>STICK LEGION</h1><small>Build · Command · Conquer</small></div></div>
+      <div class="top-stats">
+        <span>🟡 <b id="goldValue">250</b></span><span>👥 <b id="popValue">0 / 30</b></span>
+        <span>💎 <b id="gemValue">0</b></span><span id="waveLabel">Campaign · Stage 1</span>
+      </div>
+      <button id="muteBtn" class="icon-btn" title="Toggle sound">🔊</button>
+    </header>
+
+    <section class="game-layout">
+      <div class="battle-column">
+        <div class="battle-wrap"><canvas id="battlefield" width="1100" height="540" aria-label="Stick Legion battlefield"></canvas>
+          <div class="battle-overlay"><span id="statusText">Your legion is ready.</span><span id="timerText">00:00</span></div>
+        </div>
+        <div class="stance-row">
+          <span class="section-label">ARMY STANCE</span>
+          <button class="stance active" data-stance="defend">🛡 Defend</button>
+          <button class="stance" data-stance="garrison">🏰 Garrison</button>
+          <button class="stance" data-stance="attack">⚔ Attack</button>
+          <span class="spacer"></span><button id="pauseBtn" class="secondary">Ⅱ Pause</button>
+          <button id="speedBtn" class="secondary">1× Speed</button>
+        </div>
+        <div class="possession-hint">Click a blue unit to possess it · <kbd>A</kbd>/<kbd>D</kbd> move · <kbd>Space</kbd> attack/action · <kbd>Esc</kbd> release</div>
+      </div>
+
+      <aside class="sidebar">
+        <section class="panel"><div class="panel-heading"><h2>TRAIN UNITS</h2><span class="muted">Queue</span></div>
+          <div id="unitButtons" class="unit-grid"></div><div id="queueList" class="queue-list">Training queue is empty.</div>
+        </section>
+        <section class="panel"><div class="panel-heading"><h2>COMMAND</h2><span id="possessLabel" class="muted">AI controlled</span></div>
+          <div class="command-grid">
+            <button id="spellBtn" class="command">✨ Meteor <small>80 gold</small></button>
+            <button id="healBtn" class="command">💚 Rally <small>60 gold</small></button>
+            <button id="upgradeBtn" class="command">⬆ Weapon upgrade <small>120 gold</small></button>
+            <button id="skinBtn" class="command">🎨 Change skin <small>Free</small></button>
+          </div>
+          <div class="skin-line">Skin: <b id="skinName">Default</b></div>
+        </section>
+        <section class="panel"><div class="panel-heading"><h2>MISSION</h2><span id="modeLabel" class="muted">Normal</span></div>
+          <p id="missionText">Destroy the red statue. Protect your own statue.</p>
+          <div class="health-row"><span>Blue statue</span><b id="blueHpText">100%</b></div><div class="health-track"><i id="blueHpBar"></i></div>
+          <div class="health-row"><span>Red statue</span><b id="redHpText">100%</b></div><div class="health-track enemy"><i id="redHpBar"></i></div>
+        </section>
+      </aside>
+    </section>
+
+    <footer class="bottom-bar">
+      <div class="mode-controls"><label for="modeSelect">MODE</label><select id="modeSelect"><option value="campaign">Campaign</option><option value="endless">Endless Deads</option><option value="tournament">Tournament</option></select>
+        <label for="difficultySelect">DIFFICULTY</label><select id="difficultySelect"><option value="normal">Normal</option><option value="hard">Hard</option><option value="insane">Insane</option></select>
+        <button id="newGameBtn" class="primary">New battle</button>
+      </div>
+      <div class="footer-note">Local prototype · Progress saves in this browser</div>
+    </footer>
+  </main>
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-card"><h2 id="modalTitle">Battle complete</h2><p id="modalMessage"></p><button id="modalClose" class="primary">Continue</button></div></div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
