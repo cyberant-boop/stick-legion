@@ -13,6 +13,7 @@ export class GameUI{
     this.el("modalClose").onclick=()=>this.el("modal").classList.add("hidden");
     document.querySelectorAll(".stance").forEach(b=>b.onclick=()=>{this.engine.stance=b.dataset.stance;document.querySelectorAll(".stance").forEach(x=>x.classList.toggle("active",x===b))});
   }
+  syncControls(){const e=this.engine;this.el("pauseBtn").textContent=e.paused?"▶ Resume":"Ⅱ Pause";this.el("speedBtn").textContent=e.speed+"× Speed";document.querySelectorAll(".stance").forEach(b=>b.classList.toggle("active",b.dataset.stance===e.stance))}
   flash(msg){this.el("statusText").textContent=msg;clearTimeout(this.flashTimer);this.flashTimer=setTimeout(()=>this.el("statusText").textContent="Your legion is ready.",1800)}
   render(){const e=this.engine;this.el("goldValue").textContent=Math.floor(e.gold);this.el("popValue").textContent=e.population+" / "+e.popCap;this.el("gemValue").textContent=e.gems;this.el("skinName").textContent=e.skin;this.el("possessLabel").textContent=e.possessed?"Possessing unit #"+e.possessed:"AI controlled";this.el("waveLabel").textContent=e.mode==="endless"?"Endless · Wave "+e.wave:e.mode==="tournament"?"Tournament · Round "+e.wave:"Campaign · Stage "+e.wave;this.el("modeLabel").textContent=e.difficulty[0].toUpperCase()+e.difficulty.slice(1);
     const q=this.el("queueList");q.innerHTML=e.queue.length?e.queue.map(x=>`<div class="queue-item"><span>${UNITS[x.type].name}</span><b>${Math.max(0,x.left).toFixed(1)}s</b></div>`).join(""):"Training queue is empty.";
