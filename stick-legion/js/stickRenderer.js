@@ -38,6 +38,7 @@ export class StickRenderer{
     else {line(13,-44,22,-62,4,"#20262b");line(22,-62,38,-91,4,"#795536");line(31,-86,47,-92,6,"#b4c0c7")}
     if(selected){c.strokeStyle="#fff2a6";c.lineWidth=2;c.beginPath();c.arc(0,-38,27,0,Math.PI*2);c.stroke()}
     c.restore();
+    if(u.burn>0)for(let i=0;i<3;i++){const t=(this.time*1.6+i/3+u.id*.17)%1;c.globalAlpha=1-t;c.fillStyle=i%2?"#ffd45a":"#ff6a2a";c.beginPath();c.arc(x-9+i*9,y-25-t*50,3.5,0,Math.PI*2);c.fill()}c.globalAlpha=1;
     const bw=u.type==="giant"?45:30;c.fillStyle="#1b2228";c.fillRect(x-bw/2,y-102-(u.type==="giant"?30:0),bw,4);c.fillStyle=u.team==="blue"?"#69d18a":"#ef7474";c.fillRect(x-bw/2,y-102-(u.type==="giant"?30:0),bw*Math.max(0,u.hp/u.maxHp),4);
   }
   effects(c,dt){for(const p of this.particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=150*dt;p.life-=dt;c.globalAlpha=Math.max(0,p.life/.45);c.fillStyle=p.color;c.fillRect(p.x,p.y,4,4)}c.globalAlpha=1;this.particles=this.particles.filter(p=>p.life>0)}
