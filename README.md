@@ -3,7 +3,7 @@
 A modular, asset-free HTML5 Canvas lane RTS prototype.
 
 ## Run locally
-From the `stick-legion` directory, run:
+From the repository root, run:
 
 ```bash
 python -m http.server 8080
