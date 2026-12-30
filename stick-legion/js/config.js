@@ -1,7 +1,7 @@
 export const GAME = Object.freeze({
   WIDTH:1100, HEIGHT:540, GROUND:430, PLAYER_X:115, ENEMY_X:985,
   POP_CAP:30, START_GOLD:250, START_GEMS:0, SAVE_KEY:"stick-legion-save-v1",
-  STATUE_HP:1200, GOLD_TICK:1, MAX_DT:0.05
+  STATUE_HP:1200, BURN_DPS:8, BURN_DURATION:3, WEAPON_BONUS:5, GOLD_TICK:1, MAX_DT:0.05
 });
 export const UNITS = Object.freeze({
   miner:{name:"Miner",icon:"⛏",cost:75,train:4,pop:1,hp:75,speed:42,damage:5,range:34,rate:1.5,gold:28,role:"worker"},
